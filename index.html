@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivage numérique</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+
+    <!-- DataTables -->
+    <link href="css/dataTables-bootstrap.css" rel="stylesheet">
+
+    <style>
+        body { background: #f7f7f7; }
+        .scan-btn { font-size: 1.05rem; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">Archivage Numérique</a>
+    </div>
+</nav>
+
+<div class="container py-4">
+
+    <!-- HEADER + BUTTON -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold">Documents archivés</h3>
+
+        <button class="btn btn-primary scan-btn" id="btnScan">
+            📄 Scanner & Enregistrer
+        </button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="card mb-3">
+        <div class="card-body row g-3">
+            <div class="col-md-4 col-sm-12">
+                <label class="form-label">Filtrer par catégorie</label>
+                <select class="form-select" id="filterCategorie">
+                    <option value="">Toutes</option>
+                    <option>Dossiers administratifs</option>
+                    <option>Factures</option>
+                    <option>Contrats</option>
+                    <option>RH</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+                <label class="form-label">Filtrer par date</label>
+                <input type="date" class="form-control" id="filterDate">
+            </div>
+
+            <div class="col-md-4 col-sm-12 d-flex align-items-end">
+                <button class="btn btn-secondary w-100" id="btnReset">
+                    Réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA TABLE -->
+    <div class="card">
+        <div class="card-body">
+            <table id="tableDocs" class="table table-striped table-bordered table-hover" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Titre</th>
+                        <th>Catégorie</th>
+                        <th>Date</th>
+                        <th>Fichier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Contrat fournisseur</td>
+                        <td>Contrats</td>
+                        <td>2025-12-01</td>
+                        <td><a href="#" class="btn btn-sm btn-outline-primary">Voir</a></td>
+                    </tr>
+                    <tr>
+                        <td>Facture N°2025-22</td>
+                        <td>Factures</td>
+                        <td>2025-10-17</td>
+                        <td><a href="#" class="btn btn-sm btn-outline-primary">Voir</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal Scan -->
+<div class="modal fade" id="modalScan" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Scanner un document</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="alert alert-info">
+                    Placez le document dans le scanner puis cliquez sur <b>Scanner maintenant</b>.
+                </div>
+
+                <label class="form-label">Titre du document</label>
+                <input type="text" class="form-control mb-3" placeholder="Ex : Acte de naissance">
+
+                <label class="form-label">Mots-clés</label>
+                <input type="text" class="form-control mb-3" placeholder="Ex : naissance, état civil">
+
+                <label class="form-label">Catégorie</label>
+                <select class="form-select mb-3">
+                    <option>Dossiers administratifs</option>
+                    <option>Factures</option>
+                    <option>Contrats</option>
+                    <option>RH</option>
+                </select>
+
+                <button class="btn btn-primary w-100">
+                    📡 Scanner maintenant
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script src="js/jquery.dataTables.min.js"></script>
+<script src="js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        let table = $('#tableDocs').DataTable();
+
+        // Open scan modal
+        $("#btnScan").on("click", function () {
+            new bootstrap.Modal(document.getElementById('modalScan')).show();
+        });
+
+        // Filters
+        $("#filterCategorie").on("change", function () {
+            table.column(1).search(this.value).draw();
+        });
+
+        $("#filterDate").on("change", function () {
+            table.column(2).search(this.value).draw();
+        });
+
+        $("#btnReset").on("click", function () {
+            $("#filterCategorie").val("");
+            $("#filterDate").val("");
+            table.search('').columns().search('').draw();
+        });
+    });
+</script>
+
+</body>
+</html>
